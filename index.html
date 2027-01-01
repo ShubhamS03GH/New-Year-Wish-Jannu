@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sumu ❤️ Jannu | New Year 2027</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+<div class="background" id="background"></div>
+
+<main class="main">
+    <div class="card">
+
+        <div class="small">✨ A LITTLE SOMETHING SPECIAL ✨</div>
+
+        <h1>Happy New Year</h1>
+        <div class="year">2027</div>
+
+        <p class="message">
+            A fresh year, a fresh beginning,<br>
+            and countless beautiful memories waiting! 🌸<br><br>
+
+            May your days be filled with happiness,<br>
+            your dreams turn into reality,<br>
+            and your smile never fade. ❤️<br><br>
+
+            Some connections are simply special,<br>
+            and you are one of them! 🥹❣️
+        </p>
+
+        <h2 class="gift-heading">🎁 Choose Your Surprise</h2>
+
+        <p class="gift-subtitle">
+            Jannu 💕, choose any one gift... ❤️
+        </p>
+
+        <div class="gift-grid">
+
+            <button class="gift-box" onclick="openGift('letter')">
+                <span>💌</span>
+                <strong>Letter from Sumu...❣️</strong>
+                <small>A special message for Jannu 💕</small>
+            </button>
+
+            <button class="gift-box" onclick="openGift('memory')">
+                <span>📸</span>
+                <strong>Memory Box</strong>
+                <small>Beautiful moments</small>
+            </button>
+
+            <button class="gift-box" onclick="openGift('wishes')">
+                <span>🌸</span>
+                <strong>Wish Box</strong>
+                <small>8 special wishes</small>
+            </button>
+
+            <button class="gift-box" onclick="openGift('secret')">
+                <span>💖</span>
+                <strong>Secret Box</strong>
+                <small>Something special</small>
+            </button>
+
+        </div>
+
+        <div class="signature">
+            Made with lots of feelings by Sumu...❣️
+        </div>
+
+    </div>
+</main>
+
+<!-- GIFT POPUP -->
+
+<div class="gift-overlay" id="giftOverlay">
+
+    <div class="gift-content">
+
+        <div class="gift-icon" id="giftIcon">🎁</div>
+
+        <h2 id="giftTitle">Your Surprise!</h2>
+
+        <div id="giftMessage"></div>
+
+        <button class="gift-close" onclick="closeGift()">
+            Back to Gifts ❤️
+        </button>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

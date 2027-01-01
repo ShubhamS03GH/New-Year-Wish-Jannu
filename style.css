@@ -1,0 +1,257 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #421044, #16001e 60%, #05000c);
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    overflow-x: hidden;
+}
+
+#fireworks {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.heart {
+    position: absolute;
+    bottom: -30px;
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.main {
+    position: relative;
+    z-index: 3;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.card {
+    width: 100%;
+    max-width: 620px;
+    text-align: center;
+    padding: 35px 22px;
+    border: 1px solid #ffffff35;
+    border-radius: 28px;
+    background: #ffffff0d;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 40px #ff00aa25;
+}
+
+.small {
+    color: #ffb6d9;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+h1 {
+    color: #ffd36a;
+    font-size: clamp(30px, 7vw, 50px);
+    margin: 18px 0;
+    text-shadow: 0 0 20px #ff8b00;
+}
+
+.year {
+    font-size: clamp(65px, 15vw, 100px);
+    font-weight: bold;
+    background: linear-gradient(90deg, #ffb6d9, gold, white);
+    background-clip: text;
+    color: transparent;
+}
+
+.message {
+    line-height: 1.9;
+    color: #ffe5f3;
+    margin-top: 20px;
+    font-size: 16px;
+}
+
+.gift-heading {
+    color: #ffd36a;
+    margin-top: 35px;
+    font-size: 25px;
+}
+
+.gift-subtitle {
+    color: #ffb6d9;
+    margin: 12px 0 22px;
+}
+
+.gift-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.gift-box {
+    min-width: 0;
+    padding: 22px 10px;
+    border: 1px solid #ffb6d9;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #650c66, #26002e);
+    color: white;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    transition: .35s;
+}
+
+.gift-box span {
+    font-size: 43px;
+    transition: .4s;
+}
+
+.gift-box strong {
+    color: #ffd36a;
+    font-size: 15px;
+}
+
+.gift-box small {
+    color: #ffd9eb;
+    font-size: 11px;
+}
+
+.gift-box:hover {
+    transform: translateY(-7px) scale(1.03);
+    box-shadow: 0 0 25px #ff4da6;
+    border-color: gold;
+}
+
+.gift-box:hover span {
+    transform: rotate(-12deg) scale(1.2);
+}
+
+.signature {
+    color: #ffb6d9;
+    margin-top: 25px;
+    font-size: 13px;
+}
+
+/* POPUP */
+
+.gift-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: rgba(5,0,15,.94);
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.gift-overlay.show {
+    display: flex;
+}
+
+.gift-content {
+    width: 100%;
+    max-width: 430px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 30px 22px;
+    text-align: center;
+    border: 2px solid gold;
+    border-radius: 25px;
+    background: linear-gradient(145deg,#4b075b,#9b145f,#21002f);
+    box-shadow: 0 0 40px #ff4da6;
+    animation: appear .5s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(.5);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.gift-content .gift-icon {
+    font-size: 65px;
+    animation: bounce 1.2s infinite alternate;
+}
+
+@keyframes bounce {
+    to {
+        transform: translateY(-9px) rotate(5deg);
+    }
+}
+
+.gift-content h2 {
+    color: #ffd36a;
+    margin: 18px 0;
+}
+
+.gift-content p {
+    color: #fff0f8;
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+.gift-close {
+    margin-top: 25px;
+    padding: 13px 30px;
+    border: none;
+    border-radius: 30px;
+    background: gold;
+    color: #31002b;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+@media(max-width: 480px) {
+    .card {
+        padding: 30px 16px;
+    }
+
+    .message {
+        font-size: 14px;
+    }
+
+    .gift-grid {
+        gap: 10px;
+    }
+
+    .gift-box {
+        padding: 18px 5px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
